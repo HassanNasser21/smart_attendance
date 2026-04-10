@@ -11,6 +11,13 @@ class AppTheme {
   static const Color red = Color(0xffD63031);
 
   static ThemeData lightTheme = ThemeData(
+     bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: grey,
+      selectedItemColor: primaryColor,
+      unselectedItemColor: black,
+    
+      type: BottomNavigationBarType.fixed,
+    ),
     textTheme: TextTheme(
       headlineSmall: TextStyle(
         color: black,
