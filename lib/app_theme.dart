@@ -9,16 +9,32 @@ class AppTheme {
   static const Color white = Color(0xffFFFFFF);
   static const Color green = Color(0xff00B894);
   static const Color red = Color(0xffD63031);
+  static const Color move = Color(0xffF5F4FD);
 
   static ThemeData lightTheme = ThemeData(
-     bottomNavigationBarTheme: BottomNavigationBarThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: grey,
       selectedItemColor: primaryColor,
       unselectedItemColor: black,
-    
+
       type: BottomNavigationBarType.fixed,
     ),
     textTheme: TextTheme(
+      displaySmall: TextStyle(
+        color: black,
+        fontSize: 36,
+        fontWeight: FontWeight.w600,
+      ),
+      headlineLarge: TextStyle(
+        color: black,
+        fontSize: 32,
+        fontWeight: FontWeight.w600,
+      ),
+      headlineMedium: TextStyle(
+        color: black,
+        fontSize: 28,
+        fontWeight: FontWeight.w500,
+      ),
       headlineSmall: TextStyle(
         color: black,
         fontSize: 24,
