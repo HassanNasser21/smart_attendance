@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:smart_attendance/app_theme.dart';
+import 'package:smart_attendance/taps/history/history_tap.dart';
+import 'package:smart_attendance/taps/home/home_tap.dart';
+import 'package:smart_attendance/taps/profile/profile_tap.dart';
+import 'package:smart_attendance/taps/scan/scan_tap.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -10,6 +14,32 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
+  int currentIndex = 0;
+  final List<String> titles = [
+    'Home',
+    'Scan QR',
+    'Attendance History',
+    'Profile',
+  ];
+  late final List<Widget> taps;
+  @override
+  void initState() {
+    super.initState();
+    taps = [
+      HomeTap(
+        onNavigate: (index) {
+          setState(() {
+            currentIndex = index;
+          });
+        },
+      ),
+      const ScanTap(),
+      const HistoryTap(),
+      const ProfileTap(),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,7 +48,42 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: AppTheme.primaryColor,
         centerTitle: true,
       ),
-      body: const Center(child: Text('Home Screen')),
+     
+      body: taps[currentIndex],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: AppTheme.grey.withAlpha(150), width: 0.5),
+          ),
+        ),
+        child: BottomNavigationBar(
+          elevation: 0,
+
+          currentIndex: currentIndex,
+          onTap: (index) {
+            if (currentIndex == index) return;
+            currentIndex = index;
+            setState(() {});
+          },
+          selectedIconTheme: IconThemeData(size: 35),
+          unselectedIconTheme: IconThemeData(size: 28),
+          selectedItemColor: AppTheme.primaryColor,
+          unselectedItemColor: AppTheme.black,
+          type: BottomNavigationBarType.fixed,
+          items: [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.qr_code_scanner),
+              label: 'Scan',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.history),
+              label: 'History',
+            ),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          ],
+        ),
+      ),
     );
   }
 }
