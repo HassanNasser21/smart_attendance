@@ -14,7 +14,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   int currentIndex = 0;
   final List<String> titles = [
     'Home',
@@ -44,11 +43,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
+        title: Text(
+          titles[currentIndex],
+          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+            color: AppTheme.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         backgroundColor: AppTheme.primaryColor,
         centerTitle: true,
       ),
-     
+
       body: taps[currentIndex],
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
