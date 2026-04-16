@@ -5,7 +5,8 @@ import 'package:smart_attendance/widgets/custom_text_form_field.dart';
 
 class LoginScreen extends StatelessWidget {
   static const String routeName = '/login';
-  const LoginScreen({super.key});
+   LoginScreen({super.key});
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +16,7 @@ class LoginScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(32),
         child: Form(
+          key: _formKey,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,

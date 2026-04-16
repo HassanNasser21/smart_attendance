@@ -17,11 +17,11 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
      
       routes: {
-        LoginScreen.routeName: (context) => const LoginScreen(),
+        LoginScreen.routeName: (context) =>  LoginScreen(),
         HomeScreen.routeName: (context) => const HomeScreen(),
       },
 
-      home: const LoginScreen(),
+      home:  LoginScreen(),
     );
   }
 }
