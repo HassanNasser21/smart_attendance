@@ -10,6 +10,8 @@ class AppTheme {
   static const Color green = Color(0xff00B894);
   static const Color red = Color(0xffD63031);
   static const Color move = Color(0xffF5F4FD);
+  static const Color present = Color(0xffDDF6F1);
+  static const Color absent = Color(0xffFAE3E4);
 
   static ThemeData lightTheme = ThemeData(
      bottomNavigationBarTheme: BottomNavigationBarThemeData(
