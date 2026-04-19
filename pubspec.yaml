@@ -32,6 +32,10 @@ dependencies:
   flutter:
     sdk: flutter
   font_awesome_flutter: ^11.0.0
+  fluttertoast: ^9.0.0
+  dio: ^5.9.2
+  flutter_bloc: ^9.1.1
+  auto_size_text: ^3.0.0
 
 dev_dependencies:
   flutter_lints: ^5.0.0

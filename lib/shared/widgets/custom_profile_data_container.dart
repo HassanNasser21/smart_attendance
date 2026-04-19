@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/app_theme.dart';
+import 'package:smart_attendance/shared/app_theme.dart';
 
 class CustomProfileDataContainer extends StatelessWidget {
   final String label;
   final String value;
   final IconData iconName;
-  const CustomProfileDataContainer({super.key, required this.label, required this.value, required this.iconName});
+  const CustomProfileDataContainer({super.key, required this.label, required this.value, required this.iconName,});
 
   @override
   Widget build(BuildContext context) {

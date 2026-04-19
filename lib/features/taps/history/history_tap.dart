@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/widgets/custom_attendance_history_container.dart';
+import 'package:smart_attendance/shared/widgets/custom_attendance_history_container.dart';
 
 class HistoryTap extends StatelessWidget {
   const HistoryTap({super.key});

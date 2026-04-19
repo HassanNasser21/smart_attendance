@@ -1,11 +1,14 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/app_theme.dart';
-import 'package:smart_attendance/widgets/custom_num_container.dart';
-import 'package:smart_attendance/widgets/custom_tap_container.dart';
+import 'package:smart_attendance/features/auth/data/models/user_model.dart';
+import 'package:smart_attendance/shared/app_theme.dart';
+import 'package:smart_attendance/shared/widgets/custom_num_container.dart';
+import 'package:smart_attendance/shared/widgets/custom_tap_container.dart';
 
 class HomeTap extends StatelessWidget {
+  final UserModel user;
   final Function(int) onNavigate;
-   HomeTap({Key? key,required this.onNavigate}):super(key: key);
+   HomeTap({Key? key,required this.user, required this.onNavigate}):super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +19,9 @@ class HomeTap extends StatelessWidget {
        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           SizedBox(height: 10),
-          Text(
-            "Hello, Ahmed! 👋",
+          AutoSizeText(
+            "Hello, ${user.fullName}! 👋",
+            maxLines: 1,
             style: Theme.of(
               context,
             ).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold),

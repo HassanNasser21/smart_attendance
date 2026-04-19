@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/widgets/custom_profile_data_container.dart';
+import 'package:smart_attendance/features/auth/view/login_screen.dart';
+import 'package:smart_attendance/shared/app_theme.dart';
+import 'package:smart_attendance/shared/widgets/custom_profile_data_container.dart';
 
 class ProfileTap extends StatelessWidget {
   const ProfileTap({super.key});
@@ -54,6 +56,42 @@ class ProfileTap extends StatelessWidget {
               iconName: Icons.school,
             ),
             SizedBox(height: 15),
+            InkWell(
+                onTap: () {
+                  Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(12.0),
+                  width: double.infinity,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xffFF5659), AppTheme.red],
+                      begin: Alignment.centerRight,
+                      end: Alignment.centerLeft,
+                    ),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Center(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.logout_rounded,
+                          color: AppTheme.white,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          "Log Out",
+                          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                            color: AppTheme.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

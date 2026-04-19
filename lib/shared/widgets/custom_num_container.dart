@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/app_theme.dart';
+import 'package:smart_attendance/shared/app_theme.dart';
 
 class CustomNumContainer extends StatelessWidget {
   final String num;

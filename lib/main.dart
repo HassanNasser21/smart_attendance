@@ -1,9 +1,27 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:smart_attendance/auth/login_screen.dart';
-import 'package:smart_attendance/home_screen.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:smart_attendance/features/auth/data/data_source/remote/auth_api_remote_data_source.dart';
+import 'package:smart_attendance/features/auth/data/data_source/remote/auth_remote_data_source.dart';
+import 'package:smart_attendance/features/auth/data/models/user_model.dart';
+import 'package:smart_attendance/features/auth/data/repository/auth_repository.dart';
+import 'package:smart_attendance/features/auth/view/login_screen.dart';
+import 'package:smart_attendance/features/auth/view_model/login_view_model.dart';
+import 'package:smart_attendance/features/home_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  final Dio dio = Dio();
+  final AuthRemoteDataSource authRemoteDataSource = AuthApiRemoteDataSource(dio);
+  final AuthRepository authRepository = AuthRepository(authRemoteDataSource);
+  
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<LoginViewModel>(create: (context) => LoginViewModel(authRepository)),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,15 +31,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      
       debugShowCheckedModeBanner: false,
-     
+
       routes: {
-        LoginScreen.routeName: (context) =>  LoginScreen(),
-        HomeScreen.routeName: (context) => const HomeScreen(),
+        LoginScreen.routeName: (context) => LoginScreen(),
+        HomeScreen.routeName: (context) {
+          final user = ModalRoute.of(context)!.settings.arguments as UserModel;
+          return HomeScreen(user: user);
+        },
       },
 
-      home:  LoginScreen(),
+      home: LoginScreen(),
     );
   }
 }
