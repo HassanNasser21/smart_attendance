@@ -8,16 +8,32 @@ import 'package:smart_attendance/features/auth/data/repository/auth_repository.d
 import 'package:smart_attendance/features/auth/view/login_screen.dart';
 import 'package:smart_attendance/features/auth/view_model/login_view_model.dart';
 import 'package:smart_attendance/features/home_screen.dart';
+import 'package:smart_attendance/features/taps/profile/data/data_source/profile_api_remote_data_source.dart';
+import 'package:smart_attendance/features/taps/profile/data/data_source/profile_remote_data_source.dart';
+import 'package:smart_attendance/features/taps/profile/data/repository/profile_repository.dart';
+import 'package:smart_attendance/features/taps/profile/view_model/profile_view_model.dart';
 
 void main() {
   final Dio dio = Dio();
-  final AuthRemoteDataSource authRemoteDataSource = AuthApiRemoteDataSource(dio);
+  final AuthRemoteDataSource authRemoteDataSource = AuthApiRemoteDataSource(
+    dio,
+  );
   final AuthRepository authRepository = AuthRepository(authRemoteDataSource);
-  
+
+   final ProfileRemoteDataSource profileRemoteDataSource =  ProfileApiRemoteDataSource(dio);
+   final ProfileRepository profileRepository = ProfileRepository(
+    profileRemoteDataSource,
+  );
+
   runApp(
     MultiBlocProvider(
       providers: [
-        BlocProvider<LoginViewModel>(create: (context) => LoginViewModel(authRepository)),
+        BlocProvider<LoginViewModel>(
+          create: (context) => LoginViewModel(authRepository),
+        ),
+        BlocProvider<ProfileViewModel>(
+          create: (context) => ProfileViewModel(profileRepository),
+        ),
       ],
       child: const MyApp(),
     ),

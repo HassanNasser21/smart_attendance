@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:smart_attendance/core/widgets/loading_indecator.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
-import 'package:smart_attendance/shared/widgets/loading_indicator.dart';
 
 class UIUtils {
   static void showLoading(BuildContext context) => showDialog(

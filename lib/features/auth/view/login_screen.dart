@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:smart_attendance/core/utils/ui_utils.dart';
 import 'package:smart_attendance/core/utils/validator.dart';
 import 'package:smart_attendance/features/auth/view_model/login_state.dart';
@@ -103,11 +104,17 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               SizedBox(height: 30),
               BlocListener<LoginViewModel, LoginState>(
-                listener: (context, state) {
+                listener: (context, state) async {
                   if (state is LoginLoading) {
                     UIUtils.showLoading(context);
                   } else if (state is LoginSuccess) {
                     UIUtils.hideLoading(context);
+                    final storage = const FlutterSecureStorage();
+                    await storage.write(
+                      key: "token",
+                      value: state.response.token,
+                    );
+
                     Navigator.pushReplacementNamed(
                       context,
                       HomeScreen.routeName,
@@ -120,10 +127,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
                 child: InkWell(
                   onTap: () {
-                    context.read<LoginViewModel>().login(
-                      emailController.text,
-                      passwordController.text,
-                    );
+                    if (_formKey.currentState!.validate()) {
+                      context.read<LoginViewModel>().login(
+                        emailController.text,
+                        passwordController.text,
+                      );
+                    }
                   },
                   child: Container(
                     width: double.infinity,
