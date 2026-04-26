@@ -12,6 +12,10 @@ import 'package:smart_attendance/features/taps/profile/data/data_source/profile_
 import 'package:smart_attendance/features/taps/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:smart_attendance/features/taps/profile/data/repository/profile_repository.dart';
 import 'package:smart_attendance/features/taps/profile/view_model/profile_view_model.dart';
+import 'package:smart_attendance/features/taps/scan/data/data_source/scan_api_remote_data_source.dart';
+import 'package:smart_attendance/features/taps/scan/data/data_source/scan_remote_data_source.dart';
+import 'package:smart_attendance/features/taps/scan/data/repository/scan_repository.dart';
+import 'package:smart_attendance/features/taps/scan/view_models/scan_view_model.dart';
 
 void main() {
   final Dio dio = Dio();
@@ -20,10 +24,16 @@ void main() {
   );
   final AuthRepository authRepository = AuthRepository(authRemoteDataSource);
 
-   final ProfileRemoteDataSource profileRemoteDataSource =  ProfileApiRemoteDataSource(dio);
-   final ProfileRepository profileRepository = ProfileRepository(
+  final ProfileRemoteDataSource profileRemoteDataSource =
+      ProfileApiRemoteDataSource(dio);
+  final ProfileRepository profileRepository = ProfileRepository(
     profileRemoteDataSource,
   );
+
+  final ScanRemoteDataSource scanRemoteDataSource = ScanApiRemoteDataSource(
+    dio,
+  );
+  final ScanRepository scanRepository = ScanRepository(scanRemoteDataSource);
 
   runApp(
     MultiBlocProvider(
@@ -33,6 +43,9 @@ void main() {
         ),
         BlocProvider<ProfileViewModel>(
           create: (context) => ProfileViewModel(profileRepository),
+        ),
+        BlocProvider<ScanViewModel>(
+          create: (context) => ScanViewModel(scanRepository),
         ),
       ],
       child: const MyApp(),

@@ -9,14 +9,16 @@ class ProfileApiRemoteDataSource implements ProfileRemoteDataSource {
 
   @override
   Future<StudentModel> getProfile(String token) async {
+   
     try {
       final response = await dio.get(
         ApiConstants.fcaiGetProfileEndpoint,
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
-
+      
       return StudentModel.fromJson(response.data);
     } catch (e) {
+     
       String? message;
       throw Exception(message ?? 'failed to get profile');
     }

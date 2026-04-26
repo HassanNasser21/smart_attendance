@@ -4,7 +4,7 @@ import 'package:smart_attendance/shared/app_theme.dart';
 import 'package:smart_attendance/features/taps/history/history_tap.dart';
 import 'package:smart_attendance/features/taps/home/home_tap.dart';
 import 'package:smart_attendance/features/taps/profile/view/profile_tap.dart';
-import 'package:smart_attendance/features/taps/scan/scan_tap.dart';
+import 'package:smart_attendance/features/taps/scan/view/scan_tap.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
