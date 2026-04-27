@@ -1,4 +1,4 @@
-
+/*
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
@@ -60,7 +60,7 @@ class GraphCircle extends StatelessWidget {
 }
 
 
-/*
+*/
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
@@ -141,7 +141,7 @@ class GraphCircle extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 "Attendance",
-                style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                style: TextStyle(fontSize: 13, color: AppTheme.grey),
               ),
             ],
           ),
@@ -150,4 +150,3 @@ class GraphCircle extends StatelessWidget {
     );
   }
 }
-*/

@@ -10,7 +10,7 @@ class CustomNumContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-                width: MediaQuery.of(context).size.width * 0.43,
+                width: MediaQuery.of(context).size.width * 0.37,
                 height: 100,
                 decoration: BoxDecoration(
                   boxShadow: [

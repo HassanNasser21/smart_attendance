@@ -8,6 +8,12 @@ import 'package:smart_attendance/features/auth/data/repository/auth_repository.d
 import 'package:smart_attendance/features/auth/view/login_screen.dart';
 import 'package:smart_attendance/features/auth/view_model/login_view_model.dart';
 import 'package:smart_attendance/features/home_screen.dart';
+import 'package:smart_attendance/features/taps/history/data/data_source/history_api_data_source.dart';
+import 'package:smart_attendance/features/taps/history/data/repository/history_repository.dart';
+import 'package:smart_attendance/features/taps/history/view_model/history_view_model.dart';
+import 'package:smart_attendance/features/taps/home/data/data_source/home_api_remote_data_source.dart';
+import 'package:smart_attendance/features/taps/home/data/repository/home_repository.dart';
+import 'package:smart_attendance/features/taps/home/view_model/home_view_model.dart';
 import 'package:smart_attendance/features/taps/profile/data/data_source/profile_api_remote_data_source.dart';
 import 'package:smart_attendance/features/taps/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:smart_attendance/features/taps/profile/data/repository/profile_repository.dart';
@@ -46,6 +52,14 @@ void main() {
         ),
         BlocProvider<ScanViewModel>(
           create: (context) => ScanViewModel(scanRepository),
+        ),
+        BlocProvider<HistoryViewModel>(
+          create: (context) =>
+              HistoryViewModel(HistoryRepository(HistoryApiDataSource(dio))),
+        ),
+        BlocProvider<HomeViewModel>(
+          create: (context) =>
+              HomeViewModel(HomeRepository(HomeApiRemoteDataSource(dio))),
         ),
       ],
       child: const MyApp(),

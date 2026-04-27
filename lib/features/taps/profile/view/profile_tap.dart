@@ -23,13 +23,11 @@ class ProfileTap extends StatefulWidget {
 }
 
 class _ProfileTapState extends State<ProfileTap> {
-  
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-      _fetchProfile();
-   
+    _fetchProfile();
   }
 
   Future<void> _fetchProfile() async {
@@ -39,8 +37,6 @@ class _ProfileTapState extends State<ProfileTap> {
       context.read<ProfileViewModel>().getProfile(token);
     }
   }
-
-  
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +55,7 @@ class _ProfileTapState extends State<ProfileTap> {
                 children: [
                   CircleAvatar(
                     radius: 80,
-                    backgroundImage: AssetImage("assets/images/profile.jpg"),
+                    backgroundImage: AssetImage("assets/images/profile.png"),
                   ),
                   SizedBox(height: 20),
                   CustomProfileDataContainer(
@@ -92,7 +88,7 @@ class _ProfileTapState extends State<ProfileTap> {
                     iconName: Icons.account_balance_rounded,
                   ),
                   SizedBox(height: 15),
-    
+
                   CustomProfileDataContainer(
                     label: "Academic Year",
                     value: "Level ${state.studentModel.level}",
@@ -103,7 +99,7 @@ class _ProfileTapState extends State<ProfileTap> {
                     onTap: () {
                       final storage = const FlutterSecureStorage();
                       storage.delete(key: 'token');
-    
+
                       Navigator.pushReplacementNamed(
                         context,
                         LoginScreen.routeName,
