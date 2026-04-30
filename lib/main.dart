@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/features/auth/data/data_source/remote/auth_api_remote_data_source.dart';
 import 'package:smart_attendance/features/auth/data/data_source/remote/auth_remote_data_source.dart';
 import 'package:smart_attendance/features/auth/data/models/user_model.dart';
@@ -73,18 +74,25 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-
-      routes: {
-        LoginScreen.routeName: (context) => LoginScreen(),
-        HomeScreen.routeName: (context) {
-          final user = ModalRoute.of(context)!.settings.arguments as UserModel;
-          return HomeScreen(user: user);
+    return ScreenUtilInit(
+      designSize: const Size(360, 690),
+      minTextAdapt: true ,
+      splitScreenMode: true,
+      builder: (context, child) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+      
+        routes: {
+          LoginScreen.routeName: (context) => LoginScreen(),
+          HomeScreen.routeName: (context) {
+            final user = ModalRoute.of(context)!.settings.arguments as UserModel;
+            return HomeScreen(user: user);
+          },
         },
+      
+        home: LoginScreen(),
+      );
       },
-
-      home: LoginScreen(),
     );
   }
 }

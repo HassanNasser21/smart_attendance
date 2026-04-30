@@ -1,30 +1,7 @@
-/*
-import 'package:flutter/material.dart';
-import 'package:smart_attendance/shared/app_theme.dart';
 
-class HomeFooter extends StatelessWidget {
-  const HomeFooter({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppTheme.primaryColor.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: const Text(
-        "Keep going! Your attendance is excellent 🔥",
-        textAlign: TextAlign.center,
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
-    );
-  }
-}
-*/
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class HomeFooter extends StatelessWidget {
@@ -62,10 +39,10 @@ class HomeFooter extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding:  EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         color: bgColor.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
       ),
       child: Text(
         message,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class RecentActivity extends StatelessWidget {
@@ -14,7 +15,7 @@ class RecentActivity extends StatelessWidget {
       child:  Column(
         children: activities.map((item) {
           return Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding:  EdgeInsets.only(bottom: 10.h),
             child: _ActivityRow(
               text:
                   "${item.status == "Present" ? "Present" : "Absent"} in ${item.courseName} ",
@@ -40,15 +41,15 @@ Widget _buildCardSection({
 }) {
   return Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(16),
+    padding:  EdgeInsets.all(16.w),
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(22.r),
       color: Colors.white,
       boxShadow: [
         BoxShadow(
-          blurRadius: 10,
+          blurRadius: 10.r,
           color: AppTheme.black.withValues(alpha: 0.5),
-          offset: const Offset(0, 5),
+          offset:  Offset(0, 5.h),
         ),
       ],
     ),
@@ -57,14 +58,14 @@ Widget _buildCardSection({
         Row(
           children: [
             Icon(icon, color: color),
-            const SizedBox(width: 8),
+             SizedBox(width: 8.w),
             Text(
               title,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+              style:  TextStyle(fontWeight: FontWeight.bold, fontSize: 17.sp),
             ),
           ],
         ),
-        const SizedBox(height: 14),
+         SizedBox(height: 14.h),
         child,
       ],
     ),
@@ -82,8 +83,8 @@ class _ActivityRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: color),
-        const SizedBox(width: 8),
+        Icon(icon, size: 18.sp, color: color),
+         SizedBox(width: 8.w),
         Expanded(child: Text(text)),
       ],
     );

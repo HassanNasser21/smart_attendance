@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class CustomAttendanceHistoryContainer extends StatelessWidget {
@@ -15,18 +16,18 @@ class CustomAttendanceHistoryContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
-      height: 100,
+      padding:  EdgeInsets.all(16.w),
+      height: 100.h,
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppTheme.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
             color: AppTheme.lightGrey.withAlpha(100),
-            blurRadius: 10,
-            spreadRadius: 2,
-            offset: Offset(0, 10),
+            blurRadius: 10.r,
+            spreadRadius: 2.r,
+            offset: Offset(0, 10.h),
           ),
         ],
       ),
@@ -55,11 +56,11 @@ class CustomAttendanceHistoryContainer extends StatelessWidget {
           Spacer(),
           Container(
             alignment: Alignment.center,
-            height: 50,
-            width: 80,
+            height: 50.h,
+            width: 80.w,
             decoration: BoxDecoration(
               color: status == "Present" ? AppTheme.present : AppTheme.absent,
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(30.r),
             ),
             child: Text(
               status,

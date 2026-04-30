@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class Quickactions extends StatelessWidget {
@@ -10,14 +11,14 @@ class Quickactions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Align(
+         Align(
           alignment: Alignment.centerLeft,
           child: Text(
             "Quick Actions",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
           ),
         ),
-        const SizedBox(height: 12),
+         SizedBox(height: 12.h),
 
         Row(
           children: [
@@ -29,7 +30,7 @@ class Quickactions extends StatelessWidget {
                 onTap: () => onNavigate(1),
               ),
             ),
-            const SizedBox(width: 12),
+             SizedBox(width: 12.w),
             Expanded(
               child: _buildActionButton(
                 title: "History",
@@ -52,19 +53,19 @@ Widget _buildActionButton({
   required VoidCallback onTap,
 }) {
   return InkWell(
-    borderRadius: BorderRadius.circular(20),
+    borderRadius: BorderRadius.circular(20.r),
     onTap: onTap,
     child: Container(
-      height: 95,
+      height: 95.h,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: color, size: 30),
-          const SizedBox(height: 8),
+          Icon(icon, color: color, size: 30.sp),
+           SizedBox(height: 8.h),
           Text(
             title,
             style: TextStyle(color: color, fontWeight: FontWeight.bold),

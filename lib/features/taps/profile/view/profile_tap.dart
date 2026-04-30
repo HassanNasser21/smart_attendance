@@ -1,14 +1,10 @@
-import 'dart:math';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:smart_attendance/core/widgets/error_indicator.dart';
 import 'package:smart_attendance/features/auth/view/login_screen.dart';
-import 'package:smart_attendance/features/taps/profile/data/data_source/profile_api_remote_data_source.dart';
-import 'package:smart_attendance/features/taps/profile/data/data_source/profile_remote_data_source.dart';
-import 'package:smart_attendance/features/taps/profile/data/repository/profile_repository.dart';
 import 'package:smart_attendance/features/taps/profile/view_model/profile_state.dart';
 import 'package:smart_attendance/features/taps/profile/view_model/profile_view_model.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
@@ -48,53 +44,53 @@ class _ProfileTapState extends State<ProfileTap> {
           return const ErrorIndicator();
         } else if (state is ProfileSuccess) {
           return Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding:  EdgeInsets.all(16.0.w),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   CircleAvatar(
-                    radius: 80,
+                    radius: 80.r,
                     backgroundImage: AssetImage("assets/images/profile.png"),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   CustomProfileDataContainer(
                     label: "Name",
                     value: state.studentModel.fullName,
                     iconName: Icons.person,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
                   CustomProfileDataContainer(
                     label: "Email",
                     value: state.studentModel.email,
                     iconName: Icons.email,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
                   CustomProfileDataContainer(
                     label: "National ID",
                     value: state.studentModel.nationalId,
                     iconName: Icons.badge,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
                   CustomProfileDataContainer(
                     label: "Phone Number",
                     value: state.studentModel.phoneNumber,
                     iconName: Icons.phone,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
                   CustomProfileDataContainer(
                     label: "Department",
                     value: state.studentModel.departmentName,
                     iconName: Icons.account_balance_rounded,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
 
                   CustomProfileDataContainer(
                     label: "Academic Year",
                     value: "Level ${state.studentModel.level}",
                     iconName: Icons.school,
                   ),
-                  SizedBox(height: 15),
+                  SizedBox(height: 15.h),
                   InkWell(
                     onTap: () {
                       final storage = const FlutterSecureStorage();
@@ -106,9 +102,9 @@ class _ProfileTapState extends State<ProfileTap> {
                       );
                     },
                     child: Container(
-                      padding: const EdgeInsets.all(12.0),
+                      padding:  EdgeInsets.all(12.0.w),
                       width: double.infinity,
-                      height: 50,
+                      height: 50.h,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [Color(0xffFF5659), AppTheme.red],
@@ -121,7 +117,7 @@ class _ProfileTapState extends State<ProfileTap> {
                         child: Row(
                           children: [
                             Icon(Icons.logout_rounded, color: AppTheme.white),
-                            const SizedBox(width: 10),
+                             SizedBox(width: 10.w),
                             Text(
                               "Log Out",
                               style: Theme.of(context).textTheme.titleMedium!

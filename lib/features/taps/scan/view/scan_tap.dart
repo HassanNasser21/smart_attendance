@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:smart_attendance/core/utils/ui_utils.dart';
@@ -55,7 +56,7 @@ class _ScanTapState extends State<ScanTap> {
         }
       },
       child: Padding(
-        padding: const EdgeInsets.all(32.0),
+        padding:  EdgeInsets.all(32.0.w),
         child: !isScanning
             ? GestureDetector(
                 onTap: startScan,
@@ -67,25 +68,25 @@ class _ScanTapState extends State<ScanTap> {
                       'Point your camera at the QR code',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20.h),
                     Container(
                       decoration: BoxDecoration(
                         color: AppTheme.white,
                         border: Border.all(
                           color: AppTheme.primaryColor,
-                          width: 2,
+                          width: 2.w,
                         ),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
                       height: MediaQuery.of(context).size.height * 0.4,
                       width: MediaQuery.of(context).size.width * 0.8,
-                      child: const Icon(
+                      child:  Icon(
                         Icons.camera_alt_rounded,
-                        size: 50,
+                        size: 50.sp,
                         color: Colors.grey,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                     SizedBox(height: 20.h),
                     Text(
                       'Make sure you are within the lecture hall',
                       style: Theme.of(

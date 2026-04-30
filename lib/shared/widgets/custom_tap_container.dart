@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class CustomTapContainer extends StatelessWidget {
@@ -9,36 +10,36 @@ class CustomTapContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       width: double.infinity,
-      height: 100,
+      height: 100.h,
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
             color: AppTheme.lightGrey.withAlpha(100),
-            blurRadius: 10,
-            spreadRadius: 2,
-            offset: Offset(0, 10),
+            blurRadius: 10.r,
+            spreadRadius: 2.r,
+            offset: Offset(0, 10.h),
           ),
         ],
         color: AppTheme.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-              width: 60,
-              height: 60,
+              width: 60.w,
+              height: 60.h,
               decoration: BoxDecoration(
                 color: AppTheme.move,
-                borderRadius: BorderRadius.all(Radius.circular(20)),
+                borderRadius: BorderRadius.all(Radius.circular(20.r)),
               ),
               child: Icon(
                 iconTap,
                 color: AppTheme.black,
-                size: 30,
+                size: 30.sp,
               ),
             ),
             Text(

@@ -5,6 +5,7 @@ import 'package:smart_attendance/features/taps/history/view/history_tap.dart';
 import 'package:smart_attendance/features/taps/home/view/home_tap.dart';
 import 'package:smart_attendance/features/taps/profile/view/profile_tap.dart';
 import 'package:smart_attendance/features/taps/scan/view/scan_tap.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -61,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(color: AppTheme.grey.withAlpha(150), width: 0.5),
+            top: BorderSide(color: AppTheme.grey.withAlpha(150), width: 0.5.w),
           ),
         ),
         child: BottomNavigationBar(
@@ -73,8 +74,8 @@ class _HomeScreenState extends State<HomeScreen> {
             currentIndex = index;
             setState(() {});
           },
-          selectedIconTheme: IconThemeData(size: 35),
-          unselectedIconTheme: IconThemeData(size: 28),
+          selectedIconTheme: IconThemeData(size: 35.sp),
+          unselectedIconTheme: IconThemeData(size: 28.sp),
           selectedItemColor: AppTheme.primaryColor,
           unselectedItemColor: AppTheme.black,
           type: BottomNavigationBarType.fixed,

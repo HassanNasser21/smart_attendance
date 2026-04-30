@@ -11,8 +11,6 @@ class ScanApiRemoteDataSource implements ScanRemoteDataSource {
   @override
   Future<ScanResponse> scan(ScanRequest request) async {
     try {
-      print("the student token : ${request.studentToken}");
-      print("the qr code token : ${request.qrCodeToken}");
       final response = await dio.post(
         ApiConstants.scanEndpoint,
         data: request.toJson(),
@@ -20,16 +18,19 @@ class ScanApiRemoteDataSource implements ScanRemoteDataSource {
           headers: {'Authorization': 'Bearer ${request.studentToken}'},
         ),
       );
-      print("the response data : ${response.data}");
+
       return ScanResponse.fromJson(response.data);
-    } catch (e) {
-      if (e is DioException && e.response != null) {
-        print(
-          "the error response data .................. : ${e.response!.data}",
-        );
-        // throw Exception(e.response!.data['message'] ?? 'Failed to scan QR code');
+    } on DioException catch (e) {
+      if (e.response != null && e.response?.data != null) {
+        final errorData = e.response?.data;
+        if (errorData["errors"] != null) {
+          final errors = errorData["errors"] as Map<String, dynamic>;
+          final firstKey = errors.keys.first;
+          final firstMessage = (errors[firstKey] as List).first;
+          return  ScanResponse(message: firstMessage);
+        }
       }
-      throw Exception('Failed to scan QR code: $e');
+      throw Exception("Failed to scan QR code: ${e.message}");
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -12,11 +13,11 @@ class HomeHeader extends StatelessWidget {
     return Row(
       children: [
         CircleAvatar(
-          radius: 26,
+          radius: 26.r,
           backgroundColor: AppTheme.primaryColor,
-          child: const Icon(Icons.person, color: Colors.white, size: 28),
+          child:  Icon(Icons.person, color: Colors.white, size: 28.sp),
         ),
-        const SizedBox(width: 12),
+         SizedBox(width: 12.w),
 
         Expanded(
           child: Column(
@@ -29,7 +30,7 @@ class HomeHeader extends StatelessWidget {
                   context,
                 ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 4),
+               SizedBox(height: 4.h),
               Text("Welcome back", style: TextStyle(color: AppTheme.grey)),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/features/taps/home/view/widgets/graph_circle.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 import 'package:smart_attendance/shared/widgets/custom_num_container.dart';
@@ -21,15 +22,15 @@ class _AttendanceCardState extends State<AttendanceCard> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding:  EdgeInsets.all(16.w),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(22.r),
         boxShadow: [
           BoxShadow(
-            blurRadius: 12,
+            blurRadius: 12.r,
             color: Colors.black.withValues(alpha: 0.06),
-            offset: const Offset(0, 6),
+            offset:  Offset(0, 6.h),
           ),
         ],
       ),
@@ -41,14 +42,14 @@ class _AttendanceCardState extends State<AttendanceCard> {
               context,
             ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 16),
+           SizedBox(height: 16.h),
 
           GraphCircle(
             presentTotal: widget.presentCount,
             absentTotal: widget.absentCount,
           ),
 
-          const SizedBox(height: 16),
+           SizedBox(height: 16.h),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -60,7 +61,7 @@ class _AttendanceCardState extends State<AttendanceCard> {
                 color: AppTheme.green,
               ),
 
-              SizedBox(width:16),
+              SizedBox(width:16.w),
               CustomNumContainer(
                 num: "${widget.absentCount.toInt()}",
                 description: "Absent",

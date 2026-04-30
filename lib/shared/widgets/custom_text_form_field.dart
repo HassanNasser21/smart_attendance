@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smart_attendance/shared/app_theme.dart';
 
 class CustomTextFormField extends StatefulWidget {
@@ -54,7 +55,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
           borderSide: BorderSide(color: Colors.grey), // fallback color
         ),
       ),

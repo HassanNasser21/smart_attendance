@@ -7,6 +7,7 @@ import 'package:smart_attendance/core/widgets/loading_indecator.dart';
 import 'package:smart_attendance/features/taps/history/view_model/history_state.dart';
 import 'package:smart_attendance/features/taps/history/view_model/history_view_model.dart';
 import 'package:smart_attendance/shared/widgets/custom_attendance_history_container.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HistoryTap extends StatefulWidget {
   const HistoryTap({super.key});
@@ -42,10 +43,10 @@ class _HistoryTapState extends State<HistoryTap> {
             return const Center(child: Text("No history"));
           }
           return ListView.separated(
-            padding: const EdgeInsets.all(16.0),
+            padding:  EdgeInsets.all(16.0.w),
             itemCount: state.history.length,
             separatorBuilder: (context, index) {
-              return const SizedBox(height: 8.0);
+              return  SizedBox(height: 8.0.h);
             },
             itemBuilder: (context, index) {
               final history = state.history[index];
