@@ -4,7 +4,8 @@ class StudentModel {
   final String phoneNumber;
   final String nationalId;
   final int level;
-  final String departmentName;
+  final String? departmentName;
+  final String? profilePictureUrl;
 
   StudentModel({
     required this.fullName,
@@ -13,6 +14,7 @@ class StudentModel {
     required this.nationalId,
     required this.level,
     required this.departmentName,
+    this.profilePictureUrl,
   });
   factory StudentModel.fromJson(Map<String, dynamic> json) {
     return StudentModel(
@@ -21,7 +23,8 @@ class StudentModel {
       phoneNumber: json['phoneNumber'] ?? '',
       nationalId: json['nationalId'] ?? '',
       level: json['level'] ?? '',
-      departmentName: json['departmentName'] ?? '',
+      departmentName: json['departmentName'],
+      profilePictureUrl: json['profilePictureUrl'],
     );
   }
 }

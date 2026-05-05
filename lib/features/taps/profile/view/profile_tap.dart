@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,15 +42,20 @@ class _ProfileTapState extends State<ProfileTap> {
         } else if (state is ProfileError) {
           return const ErrorIndicator();
         } else if (state is ProfileSuccess) {
+          final baseUrl = "https://fcai-attendance-api.runasp.net";
+          final imageUrl = state.studentModel.profilePictureUrl != null
+              ? "$baseUrl${state.studentModel.profilePictureUrl}"
+              : "assets/images/profile.png";
+
           return Padding(
-            padding:  EdgeInsets.all(16.0.w),
+            padding: EdgeInsets.all(16.0.w),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   CircleAvatar(
                     radius: 80.r,
-                    backgroundImage: AssetImage("assets/images/profile.png"),
+                    backgroundImage: NetworkImage(imageUrl),
                   ),
                   SizedBox(height: 20.h),
                   CustomProfileDataContainer(
@@ -80,7 +84,7 @@ class _ProfileTapState extends State<ProfileTap> {
                   SizedBox(height: 15.h),
                   CustomProfileDataContainer(
                     label: "Department",
-                    value: state.studentModel.departmentName,
+                    value: state.studentModel.departmentName ?? "General",
                     iconName: Icons.account_balance_rounded,
                   ),
                   SizedBox(height: 15.h),
@@ -102,7 +106,7 @@ class _ProfileTapState extends State<ProfileTap> {
                       );
                     },
                     child: Container(
-                      padding:  EdgeInsets.all(12.0.w),
+                      padding: EdgeInsets.all(12.0.w),
                       width: double.infinity,
                       height: 50.h,
                       decoration: BoxDecoration(
@@ -117,7 +121,7 @@ class _ProfileTapState extends State<ProfileTap> {
                         child: Row(
                           children: [
                             Icon(Icons.logout_rounded, color: AppTheme.white),
-                             SizedBox(width: 10.w),
+                            SizedBox(width: 10.w),
                             Text(
                               "Log Out",
                               style: Theme.of(context).textTheme.titleMedium!

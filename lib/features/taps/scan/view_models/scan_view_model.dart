@@ -13,10 +13,13 @@ class ScanViewModel extends Cubit<ScanState> {
       final response = await scanRepository.scan(
         ScanRequest(studentToken: studentToken, qrCodeToken: qrCodeToken),
       );
-      emit(ScanSuccess(response));
+      if (response.success) {
+        emit(ScanSuccess(response));
+      } else {
+        emit(ScanError(response.message ?? "Unknown error"));
+      }
     } catch (e) {
       emit(ScanError(e.toString()));
     }
   }
-
 }

@@ -27,7 +27,7 @@ class ScanApiRemoteDataSource implements ScanRemoteDataSource {
           final errors = errorData["errors"] as Map<String, dynamic>;
           final firstKey = errors.keys.first;
           final firstMessage = (errors[firstKey] as List).first;
-          return  ScanResponse(message: firstMessage);
+          return  ScanResponse.error( firstMessage);
         }
       }
       throw Exception("Failed to scan QR code: ${e.message}");
