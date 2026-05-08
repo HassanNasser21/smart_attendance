@@ -43,10 +43,6 @@ class _ProfileTapState extends State<ProfileTap> {
           return const ErrorIndicator();
         } else if (state is ProfileSuccess) {
           final baseUrl = "https://fcai-attendance-api.runasp.net";
-          final imageUrl = state.studentModel.profilePictureUrl != null
-              ? "$baseUrl${state.studentModel.profilePictureUrl}"
-              : "assets/images/profile.png";
-
           return Padding(
             padding: EdgeInsets.all(16.0.w),
             child: SingleChildScrollView(
@@ -55,8 +51,22 @@ class _ProfileTapState extends State<ProfileTap> {
                 children: [
                   CircleAvatar(
                     radius: 80.r,
-                    backgroundImage: NetworkImage(imageUrl),
+                    backgroundColor: Colors.grey.shade300,
+                    backgroundImage:
+                        state.studentModel.profilePictureUrl != null
+                        ? NetworkImage(
+                            "$baseUrl${state.studentModel.profilePictureUrl}",
+                          )
+                        : null,
+                    child: state.studentModel.profilePictureUrl == null
+                        ? Icon(
+                            Icons.person,
+                            size: 80.r, 
+                            color: Colors.blueGrey, 
+                          )
+                        : null,
                   ),
+
                   SizedBox(height: 20.h),
                   CustomProfileDataContainer(
                     label: "Name",

@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,17 +17,26 @@ class ScanTap extends StatefulWidget {
 
 class _ScanTapState extends State<ScanTap> {
   bool isScanning = false;
-
+  final MobileScannerController cameraController = MobileScannerController(
+    detectionSpeed: DetectionSpeed.noDuplicates,
+    detectionTimeoutMs: 5000,
+    torchEnabled: false,
+    autoZoom: true,
+  );
+  double _zoomValue = 0.0;
+  bool isTorchOn = false;
   void startScan() {
     setState(() {
       isScanning = true;
+      _zoomValue = 0.0;
+      isTorchOn = false;
     });
+    cameraController.setZoomScale(0.0);
   }
 
   Future<void> onDetect(BarcodeCapture capture) async {
     final barcode = capture.barcodes.first;
     final String? qrToken = barcode.rawValue;
-    print("the qr token : $qrToken");
     if (qrToken != null && qrToken.isNotEmpty) {
       final storage = const FlutterSecureStorage();
       final String? studentToken = await storage.read(key: 'token');
@@ -56,7 +63,7 @@ class _ScanTapState extends State<ScanTap> {
         }
       },
       child: Padding(
-        padding:  EdgeInsets.all(32.0.w),
+        padding: EdgeInsets.all(32.0.w),
         child: !isScanning
             ? GestureDetector(
                 onTap: startScan,
@@ -68,7 +75,7 @@ class _ScanTapState extends State<ScanTap> {
                       'Point your camera at the QR code',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                     SizedBox(height: 20.h),
+                    SizedBox(height: 20.h),
                     Container(
                       decoration: BoxDecoration(
                         color: AppTheme.white,
@@ -80,13 +87,13 @@ class _ScanTapState extends State<ScanTap> {
                       ),
                       height: MediaQuery.of(context).size.height * 0.4,
                       width: MediaQuery.of(context).size.width * 0.8,
-                      child:  Icon(
+                      child: Icon(
                         Icons.camera_alt_rounded,
                         size: 50.sp,
                         color: Colors.grey,
                       ),
                     ),
-                     SizedBox(height: 20.h),
+                    SizedBox(height: 20.h),
                     Text(
                       'Make sure you are within the lecture hall',
                       style: Theme.of(
@@ -96,7 +103,50 @@ class _ScanTapState extends State<ScanTap> {
                   ],
                 ),
               )
-            : MobileScanner(onDetect: onDetect),
+            : Column(
+                children: [
+                  Expanded(
+                    child: MobileScanner(
+                      onDetect: onDetect,
+                      controller: cameraController,
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Slider(
+                        value: _zoomValue,
+                        min: 0.0,
+                        max: 1.0,
+                        divisions: 10,
+                        label: "Zoom",
+                        onChanged: (value) async {
+                          setState(() {
+                            _zoomValue = value;
+                          });
+                          await cameraController.setZoomScale(value);
+                        },
+                      ),
+
+                      IconButton(
+                        icon: Icon(
+                          isTorchOn ? Icons.flash_on : Icons.flash_off,
+                          size: isTorchOn ? 35.sp : 30.sp,
+                          color: isTorchOn
+                              ? AppTheme.primaryColor
+                              : AppTheme.black,
+                        ),
+                        onPressed: () async {
+                          await cameraController.toggleTorch();
+                          setState(() {
+                            isTorchOn = !isTorchOn;
+                          });
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -121,5 +171,11 @@ class _ScanTapState extends State<ScanTap> {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    cameraController.dispose();
+    super.dispose();
   }
 }
